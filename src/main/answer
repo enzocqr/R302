@@ -1,0 +1,67 @@
+Etape 1:
+    main:
+
+        MiniTree<String> arbre = new MiniTree<>("a");
+        MiniTree<String> b = new MiniTree<>("b");
+        MiniTree<String> c = new MiniTree<>("b");
+        MiniTree<String> d = new MiniTree<>("b");
+        MiniTree<String> e = new MiniTree<>("b");
+        MiniTree<String> f = new MiniTree<>("b");
+        MiniTree<String> g = new MiniTree<>("b");
+        MiniTree<String> h = new MiniTree<>("b");
+        arbre.getForest().add(b);
+        arbre.getForest().add(f);
+        arbre.getForest().add(h);
+        arbre.getForest().get(0).getForest().add(c);
+        arbre.getForest().get(0).getForest().add(d);
+        arbre.getForest().get(1).getForest().add(g);
+        arbre.getForest().get(0).getForest().get(1).getForest().add(e);
+
+        System.out.println(arbre.getForest().get(0).getForest().get(1).getForest().get(0).getRoot());
+
+        System.out.println(arbre.getNumNodes());
+        System.out.println(d.getNumNodes());
+        System.out.println(b.getNumNodes());
+
+Etape 2:
+    Exercice 1:
+        1.
+        Appel         |this | this.getForest()| Ce qui se passe| Renvoie
+        d.getNumNodes |  b  |      [c,d]      | total = 1 on appelle c | (en attente)
+        d.getNumNodes |  c  |       []        | total = 1 on remonte   | 1
+        d.getNumNodes |  b  |      [c,d]      | total = 2 on appelle d | (en attente)
+        d.getNumNodes |  d  |      [e]        | total = 1 on appelle e | (en attente)
+        d.getNumNodes |  e  |      []         | total = 1 on remonte   | 1
+        d.getNumNodes |  d  |                 | total = 2 on remonte   | 2
+        d.getNumNodes |  b  |                 | total = 4 on a finis   | 4
+
+        3.
+        Mes predictions correspondent à ce que la méthode renvoie
+
+Etape 3:
+    Q3.
+    l'arbre utilise getForest().
+    Non on n'aura pas a changer la méthode tant que ce qui est utilisé reste itérable
+    Même réponse pour getHeight, les parcours et contains : aucun ne doit être réécrit, à condition qu’ils
+    soient eux aussi écrits uniquement à partir de getForest() (et de getRoot() pour contains et les
+    parcours).
+
+Etape 6:
+    Q6.2.
+    a.getForest().get(1).getForest.get(0) renvoie d
+
+|------------------------TP2------------------------|
+
+Question 1.3:
+Le compilateur refuse this.sag = sag car sag est du type de l'interface, tandis que this.sag
+et de type binarysearchtreeimpl, on doit cast pour résoudre ce probleme.
+il risque de renvoyer une classcastexception si this.sag et (cast)sag n'ont pas le meme type.
+
+Question 1.5:
+le test est vert mais cela signifie juste que par défaut la structure répond au test,
+il faut que je vois le code du test pour savoir si il fait bien ce que je lui demande
+et cela serait intéressant de voir quand il passe au rouge pour voir si il fonctionne bien.
+
+Question 2.3:
+a) Parce que l'ordre dans lequel tu ajoutes les éléments à la liste est l'ordre du parcours.
+b) Avec getRightSubTree ou getLeftSubTree
